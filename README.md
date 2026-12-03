@@ -128,6 +128,26 @@ files and build with `lake build`.
 | [`StableMatching/Rotation/`](StableMatching/Rotation) | Exposed rotations, the rotation poset, and elimination sequences |
 | [`StableMatching/Examples/`](StableMatching/Examples) | Small example instances |
 
+## Citation
+
+If you use this library in your research, please cite the paper below.
+
+Ken-ichi Kawarabayashi, Hikaru Wada, and Masataka Yoneda (2026).
+*A Sub-3ⁿ Upper Bound on the Number of Stable Matchings*.
+arXiv preprint [arXiv:2611.06604](https://arxiv.org/abs/2611.06604) (cs.DS).
+
+```bibtex
+@article{kawarabayashi2026stable,
+  author  = {Kawarabayashi, Ken-ichi and Wada, Hikaru and Yoneda, Masataka},
+  title   = {A Sub-$3^n$ Upper Bound on the Number of Stable Matchings},
+  journal = {arXiv preprint arXiv:2611.06604},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2611.06604}
+}
+```
+
+See [CITATION.cff](CITATION.cff) for machine-readable citation metadata.
+
 ## License
 
 This project is licensed under the Apache License 2.0.
