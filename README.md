@@ -103,6 +103,21 @@ bash ./build.sh
 `lake exe cache get` downloads precompiled Mathlib artifacts.
 [build.sh](build.sh) runs the library build with Lake.
 
+Run both verification checks from the repository root.
+
+```bash
+bash ./check-imports.sh
+bash ./check-axioms.sh
+```
+
+The import check verifies that every Lean module under `StableMatching/`
+is reachable from the root module. The axiom check builds the current sources,
+looks for Lean's unfinished-proof warnings, and verifies that the library's
+declarations depend only on `propext`, `Classical.choice`, and `Quot.sound`.
+For `example` commands, detection of unfinished proofs relies on Lean emitting
+a warning. [GitHub Actions](.github/workflows/lean_action_ci.yml) runs both
+checks automatically.
+
 To use the library in another Lean project, use the same Lean toolchain and
 add this dependency to your `lakefile.lean` after its `package` declaration.
 The GitHub repository is `StableMatchingLean`, and the Lake package and root
@@ -110,7 +125,7 @@ Lean module are both named `StableMatching`.
 
 ```lean
 require StableMatching from git
-  "https://github.com/constantpi/StableMatchingLean.git" @ "0144bc44719c3c4467e57ef9d908931f67bb2169"
+  "https://github.com/constantpi/StableMatchingLean.git" @ "6e3960dd412e4a078cbaa539a7d3253a380c9bc1"
 ```
 
 Pin a commit or an existing release tag for reproducibility. Run
