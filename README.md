@@ -127,3 +127,8 @@ files and build with `lake build`.
 | [`StableMatching/Lattice/`](StableMatching/Lattice) | The stable matching order and lattice structure |
 | [`StableMatching/Rotation/`](StableMatching/Rotation) | Exposed rotations, the rotation poset, and elimination sequences |
 | [`StableMatching/Examples/`](StableMatching/Examples) | Small example instances |
+
+## License
+
+This project is licensed under the Apache License 2.0.
+See the [LICENSE](LICENSE) file for details.
