@@ -63,8 +63,7 @@ theorem partnerOfMan_swap
     (M : smp.Matching) (w : smp.Woman) :
     (M.swap).partnerOfMan (smp.swapMan w) =
       smp.swapWoman (M.partnerOfWoman w) := by
-  simp [swap, partnerOfMan, partnerOfWoman, swapManEquiv, swapWomanEquiv,
-    swapMan, swapWoman]
+  rfl
 
 @[simp]
 theorem partnerOfWoman_swap
@@ -72,8 +71,7 @@ theorem partnerOfWoman_swap
     (M : smp.Matching) (m : smp.Man) :
     (M.swap).partnerOfWoman (smp.swapWoman m) =
       smp.swapMan (M.partnerOfMan m) := by
-  simp [swap, partnerOfMan, partnerOfWoman, swapManEquiv, swapWomanEquiv,
-    swapMan, swapWoman]
+  rfl
 
 @[simp]
 theorem partnerOfWoman_partnerOfMan

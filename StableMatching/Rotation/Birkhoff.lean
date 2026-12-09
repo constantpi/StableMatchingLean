@@ -89,14 +89,14 @@ theorem SMEdge.exists_of_lowerSet_insert {smp : SMP n}
   let e : SMEdge smp :=
     { source := StableMatching.ofRotationLowerSet D
       target := StableMatching.ofRotationLowerSet D'
-      covBy := (stableMatchingOrderIsoLowerSet (smp := smp)).symm.map_covBy.mpr hCover }
+      covBy := (apply_covBy_apply_iff (stableMatchingOrderIsoLowerSet (smp := smp)).symm).mpr hCover }
   refine ⟨e, rfl, rfl, ?_⟩
   apply Set.singleton_injective
   calc
     ({e.toRotation} : Set (Rotation smp)) = (D' : Set (Rotation smp)) \ (D : Set (Rotation smp)) := by
       simpa only [e, StableMatching.toRotationLowerSet_ofRotationLowerSet] using
         e.toRotationLowerSet_target_diff_source.symm
-    _ = {ρ} := by rw [hInsert, Set.insert_diff_eq_singleton hρ]
+    _ = {ρ} := by rw [hInsert, Set.insert_sdiff_eq_singleton hρ]
 
 end Rotation
 end SMP

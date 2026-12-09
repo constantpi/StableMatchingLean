@@ -103,8 +103,9 @@ theorem StableMatching.combineStable_injective (I : SMP k) (J : SMP l) :
       matchingEquiv x.1 x.2 a = matchingEquiv y.1 y.2 a := by
     have he := congrArg (fun M : (I.disjointMarket J).StableMatching =>
       M.matching.partnerOfMan (d.manEquiv a)) h
-    exact d.womanEquiv.injective (by simpa only [d, StableMatching.combineStable,
-      LabeledRanks.partnerOfMan_mkMatching] using he)
+    change (d.mkMatching (matchingEquiv x.1 x.2)).partnerOfMan (d.manEquiv a) =
+      (d.mkMatching (matchingEquiv y.1 y.2)).partnerOfMan (d.manEquiv a) at he
+    simpa only [LabeledRanks.partnerOfMan_mkMatching, Equiv.apply_eq_iff_eq] using he
   apply Prod.ext
   · exact StableMatching.ext_partnerOfMan fun a => Sum.inl.inj (hm (Sum.inl a))
   · exact StableMatching.ext_partnerOfMan fun a => Sum.inr.inj (hm (Sum.inr a))

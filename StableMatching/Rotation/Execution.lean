@@ -316,7 +316,8 @@ theorem exists_linearExtension {smp : SMP n}
       let a : LinearExtension Remaining := (⟨ρ, hρ⟩ : Remaining)
       have ha : a ∈ sorted := by simp [sorted]
       exact List.mem_map.mpr ⟨a, ha, rfl⟩
-  · have hSorted : sorted.Pairwise (· < ·) := Finset.sort_sorted_lt _
+  · have hSorted : sorted.Pairwise (· < ·) :=
+      (Finset.sortedLT_sort (Finset.univ : Finset (LinearExtension Remaining))).pairwise
     apply List.pairwise_map.mpr
     apply hSorted.imp
     intro a b hab hba
@@ -390,7 +391,8 @@ theorem lt_iff_forall_eliminationSequence_precedes {smp : SMP n}
       refine ⟨?_, ?_⟩
       · simpa only [StableMatching.toRotationLowerSet_ofRotationLowerSet] using
           (LowerSet.mem_top : ρ ∈ (⊤ : LowerSet (Rotation smp)))
-      · simpa only [hM, StableMatching.toRotationLowerSet_ofRotationLowerSet] using hNotLt
+      · simpa only [hM, StableMatching.toRotationLowerSet_ofRotationLowerSet] using
+          (mt LowerSet.mem_Iio_iff.mp hNotLt : ρ ∉ LowerSet.Iio σ)
     have hBefore : List.Sublist [ρ, σ] (σ :: rs) :=
       hPrecedes hRun hρMem List.mem_cons_self
     have hSingleton : List.Sublist [σ] rs := hBefore.tail

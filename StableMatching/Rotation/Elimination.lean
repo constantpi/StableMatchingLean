@@ -225,7 +225,7 @@ noncomputable def eliminatedMatching (ρ : ExposedRotation smp) : Matching smp :
 theorem eliminatedMatching_partnerOfMan
     (ρ : ExposedRotation smp) (m : smp.Man) :
     ρ.eliminatedMatching.partnerOfMan m = ρ.eliminatedPartner m := by
-  simp [eliminatedMatching, Matching.partnerOfMan]
+  rfl
 
 
 /-- woman iの回転除去後のpartnerはman i-1である -/
