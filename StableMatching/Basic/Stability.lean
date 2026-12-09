@@ -33,9 +33,7 @@ theorem isStable_swap
   let oldW : smp.Woman := (smp.swapManEquiv).symm m
   let oldM : smp.Man := (smp.swapWomanEquiv).symm w
   apply hM oldM oldW
-  constructor
-  · simpa [oldW, oldM] using blocking.2
-  · simpa [oldW, oldM] using blocking.1
+  exact ⟨blocking.2, blocking.1⟩
 
 end Matching
 

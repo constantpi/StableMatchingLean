@@ -76,7 +76,7 @@ theorem exposed_rotation_candidate
       simp [hcandidates]
       exact h_w'
     -- 最小性をつかう
-    have := Function.argminOn_le (fun w => SMP.manRank m w) candidates w'_in_candidates candidates_nonempty
+    have := Function.argminOn_le (fun w => SMP.manRank m w) candidates w'_in_candidates
     rw [← hmin] at this
     exact this
   exists w

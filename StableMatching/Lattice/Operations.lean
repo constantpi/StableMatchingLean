@@ -319,27 +319,14 @@ theorem womenBetter_partnerOfWoman
         M₁.matching.partnerOfWoman w
       else
         M₂.matching.partnerOfWoman w := by
-  -- これはほとんど定義から明らかなのでひたすら展開して簡約する
-  unfold womenBetter menBetter menBetterMatching
-  simp [StableMatching.swap, Matching.swap, Matching.partnerOfWoman, Matching.partnerOfMan, swapManEquiv, swapWomanEquiv, swapMan, swapWoman, menBetterPartner]
-  split
-  · rename_i h'
-    have h : M₁.matching.partnerOfWoman w ≺[w] M₂.matching.partnerOfWoman w := by
-      simp [SMP.swap, Man.Prefers, manRank] at h'
-      exact h'
-    have h'' : M₁.matching.equiv.symm w ≺[w] M₂.matching.equiv.symm w := by
-      simp [Matching.partnerOfWoman] at h
-      exact h
-    simp [h'']
+  change (menBetter M₁.swap M₂.swap).matching.swap.partnerOfWoman
+    (smp.swap.swapWoman (smp.swapMan w)) = _
+  rw [Matching.partnerOfWoman_swap, menBetter_partnerOfMan]
+  simp only [menBetterPartner, StableMatching.swap, Matching.partnerOfMan_swap, Man.prefers_swap]
+  by_cases h : M₁.matching.partnerOfWoman w ≺[w] M₂.matching.partnerOfWoman w
+  · rw [if_pos h, if_pos h]
     rfl
-  · rename_i h'
-    have h : ¬ M₁.matching.partnerOfWoman w ≺[w] M₂.matching.partnerOfWoman w := by
-      simp [SMP.swap, Man.Prefers, Woman.Prefers, manRank, womanRank] at *
-      exact h'
-    have h'' : ¬ M₁.matching.equiv.symm w ≺[w] M₂.matching.equiv.symm w := by
-      simp [Matching.partnerOfWoman] at h
-      exact h
-    simp [h'']
+  · rw [if_neg h, if_neg h]
     rfl
 
 /-- womenBetterで男性はM₁とM₂のいずれかのパートナーを選ぶ。-/

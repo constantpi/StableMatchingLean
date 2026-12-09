@@ -102,11 +102,15 @@ noncomputable def restrictStable (μ : smp.StableMatching) (Y : Finset smp.Man)
     constructor
     · change manRank a.val (μ.matching.partnerOfMan b.val) <
         manRank a.val (N.val.matching.partnerOfMan a.val)
-      simpa only [maleRanking, Function.Embedding.coeFn_mk, submarket_partner μ N] using hm
+      change manRank a.val (μ.matching.partnerOfMan b.val) <
+        manRank a.val (μ.matching.partnerOfMan (restrictedEquiv μ Y N a).val) at hm
+      simpa only [submarket_partner μ N] using hm
     · change womanRank (μ.matching.partnerOfMan b.val) a.val <
         womanRank (μ.matching.partnerOfMan b.val)
           (N.val.matching.partnerOfWoman (μ.matching.partnerOfMan b.val))
-      simpa only [femaleRanking, Function.Embedding.coeFn_mk, submarket_inverse_partner μ N] using hw
+      change womanRank (μ.matching.partnerOfMan b.val) a.val <
+        womanRank (μ.matching.partnerOfMan b.val) ((restrictedEquiv μ Y N).symm b).val at hw
+      simpa only [submarket_inverse_partner μ N] using hw
 
 /-- Y の外の相手を固定すると、部分市場への制限は単射になる。 -/
 theorem restrictStable_injective (μ : smp.StableMatching) (Y : Finset smp.Man) :
