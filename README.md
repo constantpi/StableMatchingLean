@@ -88,8 +88,9 @@ example {n : ℕ} {smp : SMP n} (M : smp.StableMatching) :
 
 ## Installation and Building
 
-The library uses Lean 4.22.0 and Mathlib v4.22.0, pinned in
-[lean-toolchain](lean-toolchain) and [lakefile.lean](lakefile.lean). With Git
+StableMatchingLean 0.2.0 uses Lean 4.33.1 and Mathlib commit
+`0df444a360eaa60ab8c11dca51a86af692955474`. The toolchain and dependency
+are pinned in [lean-toolchain](lean-toolchain) and [lakefile.lean](lakefile.lean). With Git
 and the Lean toolchain manager [Elan](https://github.com/leanprover/elan)
 installed, clone the repository, fetch the cache, and build.
 
@@ -125,10 +126,11 @@ Lean module are both named `StableMatching`.
 
 ```lean
 require StableMatching from git
-  "https://github.com/constantpi/StableMatchingLean.git" @ "6e3960dd412e4a078cbaa539a7d3253a380c9bc1"
+  "https://github.com/constantpi/StableMatchingLean.git" @ "<commit-sha>"
 ```
 
-Pin a commit or an existing release tag for reproducibility. Run
+Replace `<commit-sha>` with the commit you want to use. You can also pin an
+existing release tag for reproducibility. Run
 `lake update` in your project, then use `import StableMatching` in your Lean
 files and build with `lake build`.
 
