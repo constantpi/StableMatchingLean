@@ -6,3 +6,4 @@ import StableMatching.Algorithm.GaleShapley.Termination
 import StableMatching.Algorithm.GaleShapley.Correctness
 import StableMatching.Algorithm.GaleShapley.MatchingOutput
 import StableMatching.Algorithm.GaleShapley.StableOutput
+import StableMatching.Algorithm.GaleShapley.Optimality
