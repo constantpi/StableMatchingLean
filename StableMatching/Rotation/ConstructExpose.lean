@@ -14,6 +14,16 @@ def is_changed_partner (M N : StableMatching smp) (m : Man smp) : Prop :=
 def is_one_sided_preferred (M : StableMatching smp) (m : Man smp) (w : Woman smp) : Prop :=
   (M.matching.partnerOfMan m ≺[m] w) ∧ (m ≺[w] M.matching.partnerOfWoman w)
 
+/-- 片思いペア判定の `Decidable` インスタンス。 -/
+instance isOneSidedPreferredDecidable
+    {smp : SMP n}
+    (M : StableMatching smp)
+    (m : Man smp)
+    (w : Woman smp) :
+    Decidable (is_one_sided_preferred M m w) := by
+  unfold is_one_sided_preferred
+  infer_instance
+
 /-- 今の安定マッチングにおいて(m, w)が回転の候補となるかどうか -/
 def is_exposed_rotation_candidate
     {smp : SMP n}
@@ -119,23 +129,43 @@ theorem exposed_rotation_candidate
       exact w_is_best w2 one_sided
 
 /-- 回転の候補の相手を返す -/
-noncomputable def get_exposed_rotation_candidate_partner
+def get_exposed_rotation_candidate_partner
     {smp : SMP n}
     (M N : StableMatching smp)
     (horder : M ≤ N)
     (m : Man smp)
     (is_changed : is_changed_partner M N m)
-    : { w : Woman smp // is_exposed_rotation_candidate M m w ∧ is_changed_partner M N (M.matching.partnerOfWoman w) ∧ w ≼[m] N.matching.partnerOfMan m } := by
-  have := exposed_rotation_candidate M N horder m is_changed
-  -- 選択公理でwを選ぶ
-  exact ⟨Classical.choose this, Classical.choose_spec this⟩
+    : { w : Woman smp // is_exposed_rotation_candidate M m w ∧ is_changed_partner M N (M.matching.partnerOfWoman w) ∧ w ≼[m] N.matching.partnerOfMan m } :=
+  let p : Fin n → Prop := fun r => is_one_sided_preferred M m (smp.womanAtRank m r)
+  have hex : ∃ r : Fin n, p r := by
+    obtain ⟨w₀, hw₀, _, _⟩ := exposed_rotation_candidate M N horder m is_changed
+    exact ⟨smp.manRank m w₀, by simpa [p, womanAtRank, manRank] using hw₀.1⟩
+  let r : Fin n := Fin.find p hex
+  let w : Woman smp := smp.womanAtRank m r
+  have hw_spec : is_one_sided_preferred M m w :=
+    Fin.find_spec (p := p) hex
+  have hw_cand : is_exposed_rotation_candidate M m w := by
+    refine ⟨hw_spec, fun w' hw' => ?_⟩
+    by_contra hnot
+    have hlt : smp.manRank m w' < r := by
+      have hpref : w' ≺[m] w := (Man.prefers_iff_not_prefersOrEqual m w' w).mpr hnot
+      simpa [w, Man.Prefers] using hpref
+    have hnot_p : ¬ p (smp.manRank m w') :=
+      Fin.find_min hex hlt
+    exact hnot_p (by simpa [p, womanAtRank, manRank] using hw')
+  have hw_props : is_changed_partner M N (M.matching.partnerOfWoman w) ∧ w ≼[m] N.matching.partnerOfMan m := by
+    obtain ⟨w₀, hw₀_cand, hw₀_chg, hw₀_le⟩ := exposed_rotation_candidate M N horder m is_changed
+    have hw_eq : w = w₀ :=
+      Man.prefersOrEqual_antisymm m (hw_cand.2 w₀ hw₀_cand.1) (hw₀_cand.2 w hw_cand.1)
+    simpa [hw_eq] using And.intro hw₀_chg hw₀_le
+  ⟨w, hw_cand, hw_props.1, hw_props.2⟩
 
 /-- MからNへの変化でパートナーが変わった男性 -/
 def ChangedMan {smp : SMP n} (M N : StableMatching smp) :=
   {m : Man smp // is_changed_partner M N m}
 
 /-- changed man から、候補女性の現在の相手である changed man へ進む自己写像 -/
-noncomputable def next_changed_man
+def next_changed_man
     {smp : SMP n}
     (M N : StableMatching smp)
     (horder : M ≤ N) :

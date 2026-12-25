@@ -12,12 +12,30 @@ def ExposedRotation.ContainsMan
     (m : smp.Man) : Prop :=
   ∃ i, ρ.man i = m
 
+/-- 回転に男性が含まれるかどうかの判定。 -/
+instance ExposedRotation.containsManDecidable
+    {smp : SMP n}
+    (ρ : ExposedRotation smp)
+    (m : smp.Man) :
+    Decidable (ρ.ContainsMan m) := by
+  unfold ContainsMan
+  infer_instance
+
 /-- 回転に女性wが含まれるかどうか -/
 def ExposedRotation.ContainsWoman
     {smp : SMP n}
     (ρ : ExposedRotation smp)
     (w : smp.Woman) : Prop :=
   ∃ i, ρ.woman i = w
+
+/-- 回転に女性が含まれるかどうかの判定。 -/
+instance ExposedRotation.containsWomanDecidable
+    {smp : SMP n}
+    (ρ : ExposedRotation smp)
+    (w : smp.Woman) :
+    Decidable (ρ.ContainsWoman w) := by
+  unfold ContainsWoman
+  infer_instance
 
 namespace ExposedRotation
 
@@ -102,17 +120,40 @@ theorem matching_partnerOfWoman_woman
   simp
 
 /-- 回転に含まれる男性の添字を返す -/
-noncomputable def indexOf
+def indexOf
     (ρ : ExposedRotation smp) (m : smp.Man)
     (hm : ρ.ContainsMan m) : Fin ρ.k :=
-  Classical.choose hm
+  Fin.find (fun i : Fin ρ.k => ρ.man i = m) hm
 
 /-- indexOfが男性mの添字を返す -/
 theorem man_indexOf
     (ρ : ExposedRotation smp) (m : smp.Man)
     (hm : ρ.ContainsMan m) :
     ρ.man (ρ.indexOf m hm) = m :=
-  Classical.choose_spec hm
+  Fin.find_spec (p := fun i : Fin ρ.k => ρ.man i = m) hm
+
+/-- 回転に含まれる女性の添字を返す。 -/
+def indexOfWoman
+    (ρ : ExposedRotation smp) (w : smp.Woman)
+    (hw : ρ.ContainsWoman w) : Fin ρ.k :=
+  Fin.find (fun i : Fin ρ.k => ρ.woman i = w) hw
+
+/-- `indexOfWoman` が女性 `w` の添字を返す。 -/
+theorem woman_indexOfWoman
+    (ρ : ExposedRotation smp) (w : smp.Woman)
+    (hw : ρ.ContainsWoman w) :
+    ρ.woman (ρ.indexOfWoman w hw) = w :=
+  Fin.find_spec (p := fun i : Fin ρ.k => ρ.woman i = w) hw
+
+/-- `indexOfWoman` が指定された女性の添字を返す。 -/
+theorem indexOfWoman_eq
+    (ρ : ExposedRotation smp) (w : smp.Woman)
+    (hw : ρ.ContainsWoman w) (i : Fin ρ.k)
+    (hi : ρ.woman i = w) :
+    ρ.indexOfWoman w hw = i := by
+  apply ρ.woman_injective
+  rw [ρ.woman_indexOfWoman w hw]
+  exact hi.symm
 
 /-- indexOfが男性mの添字を返す -/
 theorem indexOf_man
@@ -143,14 +184,20 @@ theorem indexOf_injective
   exact this.symm
 
 /-- eliminatedPartnerは回転の除去後の男性mのパートナーを返す -/
-noncomputable def eliminatedPartner
+def eliminatedPartner
     (ρ : ExposedRotation smp) (m : smp.Man) : smp.Woman :=
-  by
-    classical
-    exact if hm : ρ.ContainsMan m then
-      ρ.woman (cycleNext ρ.hk (ρ.indexOf m hm))
-    else
-      ρ.M.matching.partnerOfMan m
+  if hm : ρ.ContainsMan m then
+    ρ.woman (cycleNext ρ.hk (ρ.indexOf m hm))
+  else
+    ρ.M.matching.partnerOfMan m
+
+/-- 回転の除去後の女性 `w` のパートナーを返す。 -/
+def eliminatedPartnerOfWoman
+    (ρ : ExposedRotation smp) (w : smp.Woman) : smp.Man :=
+  if hw : ρ.ContainsWoman w then
+    ρ.man (cyclePrev ρ.hk (ρ.indexOfWoman w hw))
+  else
+    ρ.M.matching.partnerOfWoman w
 
 /-- man iのパートーはwoman i+1 である-/
 @[simp]
@@ -211,13 +258,54 @@ theorem eliminatedPartner_injective
     .
       exact ρ.M.matching.partnerOfMan_injective m₁ m₂ h
 
+/-- `eliminatedPartnerOfWoman` は `eliminatedPartner` の左逆写像である。 -/
+theorem eliminatedPartnerOfWoman_eliminatedPartner
+    (ρ : ExposedRotation smp) (m : smp.Man) :
+    ρ.eliminatedPartnerOfWoman (ρ.eliminatedPartner m) = m := by
+  by_cases hm : ρ.ContainsMan m
+  · obtain ⟨i, rfl⟩ := hm
+    rw [ρ.eliminatedPartner_man i]
+    have hw : ρ.ContainsWoman (ρ.woman (cycleNext ρ.hk i)) := ⟨cycleNext ρ.hk i, rfl⟩
+    simp only [eliminatedPartnerOfWoman, dif_pos hw]
+    rw [ρ.indexOfWoman_eq _ hw (cycleNext ρ.hk i) rfl, ρ.cyclePrev_cycleNext i]
+  · rw [ρ.eliminatedPartner_of_not_contains m hm]
+    have hw : ¬ ρ.ContainsWoman (ρ.M.matching.partnerOfMan m) := by
+      rintro ⟨i, hi⟩
+      apply hm
+      refine ⟨i, ?_⟩
+      have h := congrArg ρ.M.matching.partnerOfWoman hi
+      simpa using h
+    simp only [eliminatedPartnerOfWoman, dif_neg hw]
+    exact ρ.M.matching.partnerOfWoman_partnerOfMan m
+
+/-- `eliminatedPartnerOfWoman` は `eliminatedPartner` の右逆写像である。 -/
+theorem eliminatedPartner_eliminatedPartnerOfWoman
+    (ρ : ExposedRotation smp) (w : smp.Woman) :
+    ρ.eliminatedPartner (ρ.eliminatedPartnerOfWoman w) = w := by
+  by_cases hw : ρ.ContainsWoman w
+  · obtain ⟨i, rfl⟩ := hw
+    have hw' : ρ.ContainsWoman (ρ.woman i) := ⟨i, rfl⟩
+    simp only [eliminatedPartnerOfWoman, dif_pos hw']
+    rw [ρ.indexOfWoman_eq _ hw' i rfl, ρ.eliminatedPartner_man, ρ.cycleNext_cyclePrev i]
+  · simp only [eliminatedPartnerOfWoman, dif_neg hw]
+    have hm : ¬ ρ.ContainsMan (ρ.M.matching.partnerOfWoman w) := by
+      rintro ⟨i, hi⟩
+      apply hw
+      refine ⟨i, ?_⟩
+      rw [← ρ.matched i, hi]
+      exact ρ.M.matching.partnerOfMan_partnerOfWoman w
+    rw [ρ.eliminatedPartner_of_not_contains _ hm]
+    exact ρ.M.matching.partnerOfMan_partnerOfWoman w
+
 /-- eliminatedMatchingは回転の除去後のマッチングを返す -/
-noncomputable def eliminatedMatching (ρ : ExposedRotation smp) : Matching smp :=
+def eliminatedMatching (ρ : ExposedRotation smp) : Matching smp :=
   {
-    equiv := Equiv.ofBijective ρ.eliminatedPartner
-      ⟨ρ.eliminatedPartner_injective,
-        (Finite.injective_iff_surjective_of_equiv ρ.M.matching.equiv).mp
-          ρ.eliminatedPartner_injective⟩
+    equiv := {
+      toFun := ρ.eliminatedPartner
+      invFun := ρ.eliminatedPartnerOfWoman
+      left_inv := ρ.eliminatedPartnerOfWoman_eliminatedPartner
+      right_inv := ρ.eliminatedPartner_eliminatedPartnerOfWoman
+    }
   }
 
 /-- eliminatedMatchingは回転の除去後のマッチングを返す -/
@@ -323,7 +411,7 @@ theorem eliminatedMatching_isStable
     · exact hwoman
 
 /-- 安定マッチングから回転を除去したものを得る -/
-noncomputable def eliminate
+def eliminate
     (ρ : ExposedRotation smp) : StableMatching smp where
   matching := ρ.eliminatedMatching
   isStable := ρ.eliminatedMatching_isStable
