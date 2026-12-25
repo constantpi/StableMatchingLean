@@ -15,6 +15,16 @@ def IsBlockingPair
     (w : smp.Woman) : Prop :=
   (w ≺[m] M.partnerOfMan m) ∧ (m ≺[w] M.partnerOfWoman w)
 
+/-- `(m, w)` がブロッキングペアかどうかの判定。 -/
+instance isBlockingPairDecidable
+    {smp : SMP n}
+    (M : smp.Matching)
+    (m : smp.Man)
+    (w : smp.Woman) :
+    Decidable (M.IsBlockingPair m w) := by
+  unfold IsBlockingPair
+  infer_instance
+
 /--
 matching `M` が安定であること。
 -/
@@ -22,6 +32,14 @@ def IsStable
     {smp : SMP n}
     (M : smp.Matching) : Prop :=
   ∀ m w, ¬ M.IsBlockingPair m w
+
+/-- マッチングが安定かどうかの判定。 -/
+instance isStableDecidable
+    {smp : SMP n}
+    (M : smp.Matching) :
+    Decidable M.IsStable := by
+  unfold IsStable
+  infer_instance
 
 /-- 安定なマッチングを男女交換しても安定性は保たれる。-/
 theorem isStable_swap
@@ -89,6 +107,14 @@ theorem StableMatching.toMatching_injective {smp: SMP n} :
   simp [toMatching] at h
   ext m
   simp [h]
+
+/-- 安定マッチングの等価性判定。 -/
+instance stableMatchingDecidableEq
+    {smp : SMP n} :
+    DecidableEq (StableMatching smp) :=
+  fun S₁ S₂ =>
+    decidable_of_iff (S₁.matching = S₂.matching)
+      ⟨fun h => StableMatching.toMatching_injective h, fun h => by rw [h]⟩
 
 instance stableMatchingFinite
     {smp : SMP n} :

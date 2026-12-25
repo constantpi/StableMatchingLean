@@ -58,6 +58,27 @@ instance : PartialOrder (StableMatching smp) where
   le_trans := le_trans_smp
   le_antisymm := le_antisymm_smp
 
+/-- 男性側から見た安定マッチング比較関係の判定。 -/
+instance menAtLeastAsGoodDecidable
+    {smp : SMP n}
+    (S₁ S₂ : StableMatching smp) :
+    Decidable (MenAtLeastAsGood S₁ S₂) := by
+  unfold MenAtLeastAsGood
+  infer_instance
+
+/-- 安定マッチングの半順序 `≤` の判定。 -/
+instance stableMatchingDecidableLE
+    {smp : SMP n} :
+    DecidableLE (StableMatching smp) :=
+  menAtLeastAsGoodDecidable
+
+/-- 安定マッチングの厳密順序 `<` の判定。 -/
+instance stableMatchingDecidableLT
+    {smp : SMP n} :
+    DecidableLT (StableMatching smp) :=
+  fun S₁ S₂ =>
+    decidable_of_iff (S₁ ≤ S₂ ∧ ¬ S₂ ≤ S₁) lt_iff_le_not_ge.symm
+
 theorem le_iff_women_reverse
     (M₁ M₂ : StableMatching smp) :
     M₁ ≤ M₂ ↔

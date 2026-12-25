@@ -133,6 +133,14 @@ theorem ext_partnerOfMan
     exact this
   rw [he]
 
+/-- 完全マッチングの等価性判定。 -/
+instance matchingDecidableEq
+    {smp : SMP n} :
+    DecidableEq (Matching smp) :=
+  fun M₁ M₂ =>
+    decidable_of_iff (∀ m : smp.Man, M₁.partnerOfMan m = M₂.partnerOfMan m)
+      ⟨Matching.ext_partnerOfMan, fun h m => by rw [h]⟩
+
 def matchingEquiv :
     Matching smp ≃ (smp.Man ≃ smp.Woman) :=
 {
