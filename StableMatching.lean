@@ -14,3 +14,4 @@ import StableMatching.Rotation.Order
 import StableMatching.Rotation.Birkhoff
 import StableMatching.Rotation.Execution
 import StableMatching.Rotation.EliminationSequence
+import StableMatching.Rotation.RotationGraph
