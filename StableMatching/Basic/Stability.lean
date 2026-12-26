@@ -1,5 +1,7 @@
 import StableMatching.Basic.Matching
 
+set_option linter.dupNamespace false
+
 namespace StableMatching
 namespace SMP
 
