@@ -14,10 +14,12 @@ definitions, algorithms, and theorems for research on stable matchings.
   [Preferences](StableMatching/Basic/Preference.lean) ·
   [Matchings](StableMatching/Basic/Matching.lean) ·
   [Stability](StableMatching/Basic/Stability.lean)
-- **Gale–Shapley.** The men-proposing algorithm terminates and returns a stable
-  matching, proving existence for every instance.
+- **Gale–Shapley.** The men-proposing algorithm terminates and returns the
+  men-optimal stable matching, proving existence for every instance; swapping
+  roles yields the women-optimal stable matching.
   [Termination](StableMatching/Algorithm/GaleShapley/Termination.lean) ·
-  [Stable output](StableMatching/Algorithm/GaleShapley/StableOutput.lean)
+  [Stable output](StableMatching/Algorithm/GaleShapley/StableOutput.lean) ·
+  [Optimality](StableMatching/Algorithm/GaleShapley/Optimality.lean)
 - **Lattice of stable matchings.** The stable matchings form a finite
   distributive lattice. The meet and join choose pointwise the better and worse
   partners for the men, respectively.
@@ -39,6 +41,19 @@ definitions, algorithms, and theorems for research on stable matchings.
   exactly the linear extensions of the induced order on `E \ D`. Reversing
   such a sequence gives a legal sequence of undo steps back to the starting
   matching. [Elimination and undo sequences](StableMatching/Rotation/Execution.lean)
+- **Computable rotation poset and core algorithms.** The library provides
+  computable polynomial-time algorithms for finding exposed rotations and
+  elimination sequences between comparable stable matchings, constructing the
+  rotation poset via Gusfield's Type 1 / Type 2 edges with precomputed O(1)
+  order queries and an `OrderIso` to `Rotation smp`, converting between
+  computable downsets and stable matchings, deciding and listing stable and
+  fixed pairs, and enumerating all stable matchings.
+  [Elimination sequences](StableMatching/Rotation/EliminationSequence.lean) ·
+  [Rotation graph](StableMatching/Rotation/RotationGraph.lean) ·
+  [Computable poset](StableMatching/Rotation/ComputablePoset.lean) ·
+  [Computable Birkhoff](StableMatching/Rotation/ComputableBirkhoff.lean) ·
+  [Stable and fixed pairs](StableMatching/Rotation/StablePairs.lean) ·
+  [Enumeration](StableMatching/Rotation/Enumeration.lean)
 - **Submarkets and market combinations.** Given a reference stable matching,
   choose a set of men and their partners in that matching. Restricting stable
   matchings that agree with the reference outside the chosen men gives an
@@ -88,7 +103,7 @@ example {n : ℕ} {smp : SMP n} (M : smp.StableMatching) :
 
 ## Installation and Building
 
-StableMatchingLean 0.2.0 uses Lean 4.33.1 and Mathlib commit
+StableMatchingLean 0.3.0 uses Lean 4.33.1 and Mathlib commit
 `0df444a360eaa60ab8c11dca51a86af692955474`. The toolchain and dependency
 are pinned in [lean-toolchain](lean-toolchain) and [lakefile.lean](lakefile.lean). With Git
 and the Lean toolchain manager [Elan](https://github.com/leanprover/elan)
