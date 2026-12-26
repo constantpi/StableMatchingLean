@@ -17,3 +17,4 @@ import StableMatching.Rotation.EliminationSequence
 import StableMatching.Rotation.RotationGraph
 import StableMatching.Rotation.ComputablePoset
 import StableMatching.Rotation.ComputableBirkhoff
+import StableMatching.Rotation.StablePairs
