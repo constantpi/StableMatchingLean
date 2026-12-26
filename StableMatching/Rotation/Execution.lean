@@ -111,7 +111,7 @@ theorem isEliminationSequence_of_linearExtension {smp : SMP n}
       have hLower : IsLowerSet (insert ρ (D : Set (Rotation smp))) := by
         have hPrefix := isLowerSet_union_take_of_linearExtension D D' (ρ :: rs) hMem hOrder 1
         change IsLowerSet ((D : Set (Rotation smp)) ∪ {σ | σ ∈ [ρ]}) at hPrefix
-        simpa only [List.mem_singleton, Set.setOf_eq_eq_singleton, Set.union_singleton] using hPrefix
+        simpa only [List.mem_singleton, Set.ofPred_eq_eq_singleton, Set.union_singleton] using hPrefix
       let E : LowerSet (Rotation smp) := ⟨insert ρ (D : Set (Rotation smp)), hLower⟩
       have hESubset : E ≤ D' := by
         intro σ hσ
@@ -301,7 +301,7 @@ theorem exists_linearExtension {smp : SMP n}
       rs.Pairwise (fun ρ σ => ¬ σ ≤ ρ) := by
   classical
   let Remaining := {ρ : Rotation smp // ρ ∈ D' ∧ ρ ∉ D}
-  letI : Fintype (LinearExtension Remaining) := Fintype.ofFinite Remaining
+  let _ : Fintype (LinearExtension Remaining) := Fintype.ofFinite Remaining
   let sorted : List (LinearExtension Remaining) :=
     (Finset.univ : Finset (LinearExtension Remaining)).sort (· ≤ ·)
   let rotationOf (a : LinearExtension Remaining) : Rotation smp :=

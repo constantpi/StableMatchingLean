@@ -1,6 +1,8 @@
 import Mathlib.Order.Birkhoff
 import StableMatching.Rotation.Order
 
+set_option linter.dupNamespace false
+
 namespace StableMatching
 namespace SMP
 namespace Rotation

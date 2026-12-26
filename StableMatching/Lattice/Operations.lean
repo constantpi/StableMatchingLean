@@ -338,7 +338,7 @@ theorem womenBetter_partnerOfMan_either
   -- womenBetter_partnerOfWomanから女性側がM₁とM₂のいずれかを選ぶことがわかるので、男性側も同様にM₁とM₂のいずれかを選ぶことがわかる
   -- 背理法をつかってmのパートナーがM₁とM₂のいずれでもないと仮定する
   by_contra h
-  push_neg at h
+  push Not at h
   obtain ⟨h1, h2⟩ := h
   set w := (womenBetter M₁ M₂).matching.partnerOfMan m with hw
   have h1' : M₁.matching.partnerOfWoman w ≠ m := by
