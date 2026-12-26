@@ -16,7 +16,7 @@ private noncomputable def compressedRanks {A : Type*} [Fintype A] (f : A ↪ Fin
 private theorem compressedRanks_lt_iff {A : Type*} [Fintype A] (f : A ↪ Fin n)
     (k : ℕ) (hk : Fintype.card A = k) (a b : A) :
     compressedRanks f k hk a < compressedRanks f k hk b ↔ f a < f b := by
-  letI : LinearOrder A := LinearOrder.lift' f f.injective
+  let _ : LinearOrder A := LinearOrder.lift' f f.injective
   change (Fintype.orderIsoFinOfCardEq A hk).symm a <
     (Fintype.orderIsoFinOfCardEq A hk).symm b ↔ a < b
   exact (Fintype.orderIsoFinOfCardEq A hk).symm.lt_iff_lt

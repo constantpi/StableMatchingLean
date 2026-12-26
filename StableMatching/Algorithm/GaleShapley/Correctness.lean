@@ -63,7 +63,7 @@ theorem allMenEngaged_of_noProposingMan
     (hno : noProposingMan s) :
     ∀ m : smp.Man, s.state.isEngaged m := by
   by_contra h
-  push_neg at h
+  push Not at h
   have allWomenEngaged := allWomenEngaged_of_noProposingMan_and_unengaged s hno h
   -- 女性から男性への写像が作れる
   -- 全女性が婚約しているので、その婚約相手を男性として取り出す

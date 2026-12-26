@@ -83,7 +83,7 @@ theorem GSloop_terminates {smp : SMP n} : ∃k, (k ≤ n * n + 1 ∧ noProposing
 
   -- 背理法を使う
   by_contra h
-  push_neg at h -- すべての k ≤ n * n + 1 に対して、提案男性が存在する
+  push Not at h -- すべての k ≤ n * n + 1 に対して、提案男性が存在する
   -- このときtotalProposalsは単調に増加するので、∀k ≤ n * n + 1, totalProposals (GSloop k) = k となる
   have total_proposals_increasing : ∀ k ≤ n * n + 1, totalProposals (smp:=smp) (GSloop k).state = k := by
     intro k

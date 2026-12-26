@@ -229,7 +229,7 @@ theorem eliminatedPartner_injective
     intro h
     obtain ⟨i, hi⟩ := h
     unfold ContainsMan at hm
-    push_neg at hm
+    push Not at hm
     have hmi := hm i
     have : ρ.M.matching.partnerOfWoman (ρ.woman i) = ρ.M.matching.partnerOfWoman (ρ.M.matching.partnerOfMan m) := by rw [hi]
     simp at this
@@ -676,7 +676,7 @@ theorem covBy_eliminate
     have hexists : ∃ i, N.matching.partnerOfMan (ρ.man i) ≠ ρ.M.matching.partnerOfMan (ρ.man i) := by
       -- 対偶を示す
       by_contra h
-      push_neg at h
+      push Not at h
       apply hNM
       ext m
       by_cases hm : ρ.ContainsMan m

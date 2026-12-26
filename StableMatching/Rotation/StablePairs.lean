@@ -229,8 +229,7 @@ theorem stablePairs_nodup {smp : SMP n} (P : RotationPoset smp) : P.stablePairs.
       intro a b h
       exact P.rotations[i].man_injective (Prod.mk.inj h).1
     · apply (List.nodup_finRange P.size).imp_of_mem
-      · intro i j _ _ hij
-        intro p hp₁ hp₂
+      · intro i j _ _ hij p hp₁ hp₂
         simp only [List.mem_map, List.mem_finRange, true_and] at hp₁ hp₂
         obtain ⟨a, rfl⟩ := hp₁
         obtain ⟨b, hb⟩ := hp₂

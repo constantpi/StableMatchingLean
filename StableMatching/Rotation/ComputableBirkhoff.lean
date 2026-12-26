@@ -351,7 +351,7 @@ private theorem prefixLowerSet_size {smp : SMP n} (P : RotationPoset smp) (D : P
   · rintro ⟨i, hiMem, rfl⟩; exact ⟨i, i.isLt, hiMem, rfl⟩
 
 private theorem ofDownsetLoop_spec {smp : SMP n} (P : RotationPoset smp) (D : P.Downset) :
-    ∀ (r : ℕ) (hr : r ≤ P.size),
+    ∀ (r : ℕ) (_hr : r ≤ P.size),
       let M_r := StableMatching.ofRotationLowerSet (prefixLowerSet P D r)
       (∀ m : smp.Man, (ofDownsetLoop P D r).1[m.val] = M_r.matching.partnerOfMan m) ∧
       (∀ w : smp.Woman, (ofDownsetLoop P D r).2[w.val] = M_r.matching.partnerOfWoman w) := by

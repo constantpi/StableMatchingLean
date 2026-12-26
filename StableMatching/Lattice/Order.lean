@@ -141,7 +141,7 @@ theorem lt_iff_le_and_not_eq_man
     case right =>
       have h_ne :∃ m, M₁.matching.partnerOfMan m ≠ M₂.matching.partnerOfMan m := by
         by_contra h'
-        push_neg at h'
+        push Not at h'
         have h_eq : M₁ = M₂ := by
           ext m
           exact h' m
