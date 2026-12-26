@@ -18,3 +18,4 @@ import StableMatching.Rotation.RotationGraph
 import StableMatching.Rotation.ComputablePoset
 import StableMatching.Rotation.ComputableBirkhoff
 import StableMatching.Rotation.StablePairs
+import StableMatching.Rotation.Enumeration
